@@ -1,39 +1,46 @@
-# Chromi AU
+# Chromi 1.7.1 · Standalone + AU
 
-Chicken Chukka 出品的 Mac 多效果器。用四个可换序的效果模块塑造音色，再用 MIDI Program Change 在不同工程里调用。
+Chicken Chukka 出品的 Mac 多效果器。可以直接接声卡演奏，也可以在 Ableton Live 等宿主中使用 AU。四个效果模块可拖动换序，两个版本共用 PC 0–127 全局预设。
 
-[下载 1.7.1 Mac 分享包](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.1/Chromi-AU-1.7.1-Mac.zip) · [发布说明与校验值](https://github.com/Huangjunhaoo/chromi-mac/releases/tag/v1.7.1) · [源码构建](Source/BUILD.md)
+**[下载 Mac 完整分享包](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.1/Chromi-1.7.1-Mac.zip)** · [SHA-256 校验文件](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.1/Chromi-1.7.1-Mac.sha256) · [发布说明](https://github.com/Huangjunhaoo/chromi-mac/releases/tag/v1.7.1) · [源码构建](Source/BUILD.md)
 
-![Chromi 1.7.1 插件面板](Chromi.png)
+适用于 Apple 芯片 Mac，系统要求 macOS 13 或更高版本。分享包包含独立版、AU、中文安装说明、安装器和源码。
 
 ## 安装
 
-适用于 Apple 芯片 Mac，macOS 13 或更高版本。需要支持 Audio Units 的宿主。
+1. 退出 Chromi 和音频宿主，完整解压 `Chromi-1.7.1-Mac.zip`。
+2. 双击 `Install.command` 安装两者。安装器会先校验文件，备份需要替换的旧版，跳过已安装且校验一致的版本。已有 AU 1.7.1 的用户也可以直接用本包补装独立版。
+3. 从当前用户的「应用程序」打开 Chromi。使用 AU 时重新打开宿主，必要时重新扫描插件，在 Chicken Chukka 下找到 Chromi。
 
-1. 退出音频宿主，完整解压 Mac 分享包。
-2. 双击 `Install.command`。安装器会校验组件、备份同名旧版并装到当前用户目录。也可以先备份原版，再手动将 `Chromi.component` 放入 `~/Library/Audio/Plug-Ins/Components/`。
-3. 重新打开宿主，按需重新扫描 Audio Units。在 Chicken Chukka 下选择 Chromi。
+如只安装其中一个，可在访达按 ⇧⌘G，前往对应目录并复制文件。手动替换前请备份原版。
 
-本版本使用本地签名，未经 Apple 公证。下载后请先对照发布页的 SHA-256 校验值。若 macOS 阻止打开，请核实来源后按系统提示操作。
+| 文件 | 当前用户安装目录 |
+| --- | --- |
+| `Chromi.app` | `~/Applications/` |
+| `Chromi.component` | `~/Library/Audio/Plug-Ins/Components/` |
 
-## 演奏与预设
+本版使用本地签名，未经 Apple 公证。若 macOS 阻止运行，请先确认下载来源，并对照发布页核验压缩包的 SHA-256。
 
-拖动彩色标题栏可调整四个模块的顺序。上下拖动旋钮，按住 Shift 微调，双击复位。SYNC 亮起时跟随宿主速度，TRAILS 亮起时保留旁路尾音。点击左上角 Chromi 可查看帮助。
+## 独立版
 
-点「保存…」→「另存为…」，选择 PC 0–127 和名称。点预设名可载入或改名。选空位只指定保存位置，当前音色不变。「保存当前」会更新该编号，其他工程下次调用时使用新音色。正在演奏的音色不会随之改变。
+![Chromi 独立版](Standalone.png)
 
-在 Ableton Live 中，把 MIDI 轨的 MIDI To 指向插有 Chromi 的音轨，再选择对应插件实例。MIDI CH 选全部或匹配发送通道。若片段的 Program 从 1 开始，Program 1 对应 PC 0，Program 128 对应 PC 127。也可自动化 Program (PC) 参数，或使用宿主 MIDI Map 控制旋钮。
+选择同时支持输入和立体声输出的声卡，再选输入、输出通道。吉他单路输入选 Mono。先调低监听音量，确认声卡的直通监听已关闭，再点「开始监听」并允许麦克风访问。Esc 停止监听。使用 MIDI 时，在开始监听前打开 MIDI 菜单，启用 Chromi 接收端并选择通道。
 
-## 升级与备份
+## Audio Unit
 
-同一台 Mac 上同一用户的 AU 工程共享预设。首次保存时创建 `~/Library/Application Support/Chicken Chukka/Chromi/Programs.ccbk`。换电脑时请单独备份、复制这个文件。全局库不会随 Live 工程一起传输。
+![Chromi AU](Chromi.png)
 
-旧工程原有音色仍保留。标有「工程」的音色可用「保存当前」加入全局库。同一编号冲突时，PC 优先调用全局版本。要保留旧音色，可从「旧工程音色」载入，再另存到空位。
+在 Live 中，将 MIDI 轨的 MIDI To 指向插有 Chromi 的音轨，再选择 Chromi 实例。MIDI CH 选全部或与发送通道一致。若片段的 Program 从 1 开始，Program 1 对应 PC 0，Program 128 对应 PC 127。也可用宿主的 MIDI Map 控制旋钮。SYNC 亮起时跟随宿主速度。
 
-## 1.7.1
+## 共用全局预设
 
-- 移除底部说明栏，默认面板为 1040 × 624 点。
-- 修复宿主切换 Program 后关联参数刷新遗漏，改进重置时的 PC 处理。
-- 修复宿主同步与 MIDI 时钟冲突，以及录制手势时切换采样率失败的问题。
+点「保存…」选择「保存当前」或「另存为…」。点预设名可载入或改名。选空位只指定保存位置，当前音色保持不变。
 
-本次仅发布 AU。分享包内含构建源码与依赖许可。AudioUnitSDK 的许可和修改记录见 [LICENSE.txt](Source/AU/vendor/AudioUnitSDK/LICENSE.txt) 及 [JUCE CHANGES.txt](Source/AU/vendor/AudioUnitSDK/JUCE%20CHANGES.txt)。
+同一台 Mac 上，同一用户的独立版和所有 AU 工程共用一份预设库。例如在独立版把音色存到 PC 11，等列表更新后，就能在 AU 里发 PC 11 调出。另一端保存或改名时，正在演奏的音色保持原样，再次调用才会加载更新。
+
+首次保存后，换电脑时请单独备份并复制 `~/Library/Application Support/Chicken Chukka/Chromi/Programs.ccbk`。全局库不会随 Live 工程一起传输。独立版会尝试将旧库中尚未占用的编号导入全局库，原文件会保留。旧 AU 工程中的音色可通过「保存当前」加入全局库。同号时优先调用全局音色，要保留旧工程音色，可先从「旧工程音色」中载入，再另存到空位。
+
+## 备份与卸载
+
+需要替换的旧版备份位于 `~/Library/Application Support/Chicken Chukka/Plugin Backups/`。恢复时先退出应用和宿主，将备份中的文件移除末尾的 `.backup` 后放回对应安装目录。卸载时只移走需要卸载的应用或插件，保留预设库。

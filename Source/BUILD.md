@@ -1,28 +1,44 @@
-# Chromi AU 1.7.1 构建说明
+# Chromi 1.7.1 构建说明
 
-适用于 Apple 芯片 Mac、macOS 13 或更高版本。请先安装支持 C++20 的 Xcode 命令行工具。源码已包含所需的 AudioUnitSDK 和共享处理代码。
+适用于搭载 Apple 芯片的 Mac，最低系统版本为 macOS 13。安装支持 C++20 的 Xcode 命令行工具后，可离线构建。以下命令都从本文件所在的 `Source` 目录执行。
 
-## 构建
-
-解压后在终端进入本文件所在的 `Source` 目录。直接用 zsh 运行脚本，解压后即使没有执行权限也能构建。
+## 构建独立版和 AU
 
 ```zsh
+zsh App/Standalone/build.sh
 zsh AU/build.sh
 ```
 
-生成的 `AU/Chromi.component` 已在本机签名，脚本不会自动安装插件或覆盖已有文件。再次构建时可指定新的绝对路径。
+独立版生成在 `App/Standalone/Chromi.app`，AU 生成在 `AU/Chromi.component`。两个脚本均使用本机临时签名。脚本只构建，遇到同名目标会停止，不会自动安装或改动预设。
+
+重新构建时，可指定尚未使用的绝对路径。
 
 ```zsh
+zsh App/Standalone/build.sh "$PWD/Chromi-new.app"
 zsh AU/build.sh "$PWD/Chromi-new.component"
 ```
 
+## 目录结构
+
+- `App/Standalone/` 包含独立版入口、面板、设备管理、图标和音频处理代码。`App/AU/` 包含独立版读写全局预设所需的三个头文件。
+- `AU/` 和顶层的 `Standalone/` 保留了 AU 1.7.1 原有的目录结构。AU 依赖顶层的 `Standalone/` 内的处理代码和界面定义。
+- 两套构建使用各自的 `rack.hpp` 和 `Face.inc`。请保留它们的相对位置。两端运行时共用当前用户的 `~/Library/Application Support/Chicken Chukka/Chromi/Programs.ccbk`。
+
 ## 可选验证
 
-首次构建后，可用以下命令分别检查 AU 和跨工程全局预设。脚本使用临时用户目录。
+使用默认输出位置构建后，可以执行以下命令核对签名，再运行独立版的离线面板测试和 AU 的宿主及全局预设测试。
 
 ```zsh
+codesign --verify --deep --strict App/Standalone/Chromi.app
+codesign --verify --deep --strict AU/Chromi.component
+panel_dir="$(mktemp -d)"
+App/Standalone/Chromi.app/Contents/MacOS/Chromi --panel-test "$panel_dir"
 zsh AU/tests/run_host.sh "$PWD/AU/Chromi.component"
 zsh AU/tests/run_global.sh "$PWD/AU/Chromi.component"
 ```
 
-`Standalone` 目录只含 AU 依赖的共享源码。第三方许可和修改记录见 `AU/vendor/AudioUnitSDK/LICENSE.txt` 与 `JUCE CHANGES.txt`。
+独立版面板测试将截图写入 `$panel_dir`，无需启动声卡监听。AU 的两个测试脚本均使用临时用户目录。
+
+## 第三方代码
+
+AU 使用随源码提供的 AudioUnitSDK。许可和修改记录见 [LICENSE.txt](AU/vendor/AudioUnitSDK/LICENSE.txt) 与 [JUCE CHANGES.txt](AU/vendor/AudioUnitSDK/JUCE%20CHANGES.txt)。

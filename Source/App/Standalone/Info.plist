@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>Chromi</string>
+<key>CFBundleDisplayName</key><string>Chromi</string>
+<key>CFBundleExecutable</key><string>Chromi</string>
+<key>CFBundleIdentifier</key><string>local.shelter.chromi.standalone</string>
+<key>CFBundleIconFile</key><string>Chromi.icns</string>
+<key>CFBundleShortVersionString</key><string>1.7.1</string>
+<key>CFBundleVersion</key><string>506</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>实时处理你选定的声卡输入，供吉他及其他乐器监听。录放只在内存中进行，不会上传或写入录音文件。</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict></plist>
