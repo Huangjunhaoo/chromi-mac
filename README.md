@@ -1,15 +1,17 @@
-# Chromi 1.7.1 · Standalone + AU
+# Chromi · Standalone 1.7.1 + AU 1.7.2
+
+本包仅更新 AU。独立版保留 1.7.1（构建 506）。AU 1.7.2 修复宿主重置后第一条 MIDI CC 可能丢失的问题，保留原有音频算法、AU 标识和预设格式。
 
 Chicken Chukka 出品的 Mac 多效果器。可以直接接声卡演奏，也可以在 Ableton Live 等宿主中使用 AU。四个效果模块可拖动换序，两个版本共用 PC 0–127 全局预设。
 
-**[下载 Mac 完整分享包](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.1/Chromi-1.7.1-Mac.zip)** · [SHA-256 校验文件](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.1/Chromi-1.7.1-Mac.sha256) · [发布说明](https://github.com/Huangjunhaoo/chromi-mac/releases/tag/v1.7.1) · [源码构建](Source/BUILD.md)
+**[下载 Mac 完整分享包](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.2/Chromi-1.7.2-Mac.zip)** · [SHA-256 校验文件](https://github.com/Huangjunhaoo/chromi-mac/releases/download/v1.7.2/Chromi-1.7.2-Mac.sha256) · [发布说明](https://github.com/Huangjunhaoo/chromi-mac/releases/tag/v1.7.2) · [源码构建](Source/BUILD.md)
 
 适用于 Apple 芯片 Mac，系统要求 macOS 13 或更高版本。分享包包含独立版、AU、中文安装说明、安装器和源码。
 
 ## 安装
 
-1. 退出 Chromi 和音频宿主，完整解压 `Chromi-1.7.1-Mac.zip`。
-2. 双击 `Install.command` 安装两者。安装器会先校验文件，备份需要替换的旧版，跳过已安装且校验一致的版本。已有 AU 1.7.1 的用户也可以直接用本包补装独立版。
+1. 退出 Chromi 和音频宿主，完整解压 `Chromi-1.7.2-Mac.zip`。
+2. 双击 `Install.command` 安装两者。安装器会先校验文件，备份需要替换的旧版，跳过已安装且校验一致的版本。已安装相同构建的独立版会自动跳过。
 3. 从当前用户的「应用程序」打开 Chromi。使用 AU 时重新打开宿主，必要时重新扫描插件，在 Chicken Chukka 下找到 Chromi。
 
 如只安装其中一个，可在访达按 ⇧⌘G，前往对应目录并复制文件。手动替换前请备份原版。
