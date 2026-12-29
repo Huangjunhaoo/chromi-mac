@@ -28,7 +28,7 @@ static AudioComponent loadLocal(NSString* path) {
        ![parent.lastPathComponent hasPrefix:@"chromi-au-"])
         fail("use an isolated temporary test home");
     NSString* expectedName=@"Chicken Chukka: Chromi";
-    constexpr UInt32 expectedVersion=67329;
+    constexpr UInt32 expectedVersion=67330;
     const AudioComponentDescription query{kAudioUnitType_MusicEffect,
                                            'ChS2','ShSt',0,0};
     if(useInstalledAU()){
@@ -54,8 +54,8 @@ static AudioComponent loadLocal(NSString* path) {
     NSString* factory=@"ChromiFactory";
     NSString* type=@"aumf";
     if(![info[@"CFBundleIdentifier"] isEqual:@"local.shelter.chromi.au"] ||
-       ![info[@"CFBundleShortVersionString"] isEqual:@"1.7.1"] ||
-       ![info[@"CFBundleVersion"] isEqual:@"1.7.1"])fail("unexpected bundle ID or version");
+       ![info[@"CFBundleShortVersionString"] isEqual:@"1.7.2"] ||
+       ![info[@"CFBundleVersion"] isEqual:@"1.7.2"])fail("unexpected bundle ID or version");
     if([info[@"AudioComponents"] count]!=1)fail("expected one AU in Info.plist");
     NSDictionary* row=nil;
     for (NSDictionary* component in info[@"AudioComponents"]) {

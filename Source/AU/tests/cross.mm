@@ -30,7 +30,7 @@ int main(int argc,char** argv) {
         auto data=[NSPropertyListSerialization dataWithPropertyList:u.state() format:NSPropertyListBinaryFormat_v1_0 options:0 error:&error];
         CHECK(data && !error && [data writeToFile:file atomically:YES]);
 #else
-        phase="restore " OLD_VERSION " state into 1.7.1";
+        phase="restore " OLD_VERSION " state into 1.7.2";
         auto data=[NSData dataWithContentsOfFile:file];
         CHECK(data);
         NSError* error=nil;
@@ -106,7 +106,7 @@ int main(int argc,char** argv) {
         OK(MusicDeviceMIDIEvent(fresh.au,0xc0+ch-1,slotB,0,13));
         fresh.render(64,true);
         CHECK(fresh.read().view.focus==slotA && fresh.parameter(70)==24 && fresh.parameter(69)==37);
-        std::printf(R"({"status":"PASS","from":"%s","to":"1.7.1","midiChannel":%d,"presets":[%d,%d],)"
+        std::printf(R"({"status":"PASS","from":"%s","to":"1.7.2","midiChannel":%d,"presets":[%d,%d],)"
                     R"("namesVerified":2,"currentEditVerified":true,"legacyCC11Responded":%d,"legacyCC11Ignored":%d,)"
                     R"("newCC11Ignored":3,"newDirectCC70Mix":%d,"legacySlots":[12,127],"restoreLeftGlobalEmpty":true,)"
                     R"("saveCurrentMigratedPC":12,"freshInstanceMidiPC":12,"projectOnlyPC":127,"hardware":false})" "\n",

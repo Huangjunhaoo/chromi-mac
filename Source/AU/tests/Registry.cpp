@@ -7,7 +7,7 @@ int main(int argc,char** argv){
     const bool before=!std::strcmp(argv[1],"before");
     if(!before && std::strcmp(argv[1],"after"))return 2;
     const auto expectedType=kAudioUnitType_MusicEffect;
-    const UInt32 expectedVersion=before?67328u:67329u;
+    const UInt32 expectedVersion=before?67329u:67330u;
     const char* expectedName="Chicken Chukka: Chromi";
     // Query all types so an extra registration cannot pass.
     const AudioComponentDescription any{0,'ChS2','ShSt',0,0};
