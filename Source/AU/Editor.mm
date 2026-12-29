@@ -197,7 +197,7 @@ void notify(AudioUnit unit,UInt32 code){
     plate(R(0,0,W,77),coal);
     mark(24,23,40);
     txt(@"Chromi",R(78,9,135,33),27,light,2,-1,.4);
-    txt(@"AU   /   1.7.1",R(79,39,142,20),11,dim,2,-1,.5);
+    txt(@"AU   /   1.7.2",R(79,39,142,20),11,dim,2,-1,.5);
     add(R(20,10,186,56),Info);
     const bool clip=clipIn>0||clipOut>0;
     NSString* notice=clip?@"检测到削顶，请降低输入或模块电平":message;

@@ -6,8 +6,8 @@
 <key>CFBundleDisplayName</key><string>Chromi</string>
 <key>CFBundleIdentifier</key><string>local.shelter.chromi.au</string>
 <key>CFBundlePackageType</key><string>BNDL</string>
-<key>CFBundleShortVersionString</key><string>1.7.1</string>
-<key>CFBundleVersion</key><string>1.7.1</string>
+<key>CFBundleShortVersionString</key><string>1.7.2</string>
+<key>CFBundleVersion</key><string>1.7.2</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
@@ -19,7 +19,7 @@
 <key>manufacturer</key><string>ShSt</string>
 <key>type</key><string>aumf</string>
 <key>subtype</key><string>ChS2</string>
-<key>version</key><integer>67329</integer>
+<key>version</key><integer>67330</integer>
 <key>sandboxSafe</key><true/>
 <key>tags</key><array><string>Effects</string></array>
 </dict>

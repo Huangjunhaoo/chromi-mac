@@ -88,6 +88,16 @@ public:
         }
         return false;
     }
+    // The sole consumer frees only fully published packets from earlier
+    // generations. A producer that already saw the new epoch keeps its slot.
+    void discardBefore(unsigned epoch) noexcept {
+        for(unsigned i=0;i<capacity;++i){
+            auto& c=ring[read%capacity];
+            if(c.turn.load(std::memory_order_acquire)!=read+1 ||
+               std::int32_t(c.message.epoch-epoch)>=0)break;
+            c.turn.store(read+capacity,std::memory_order_release);++read;
+        }
+    }
     bool pop(Packet& p,unsigned epoch)noexcept{
         auto& c=ring[read%capacity];
         if(c.turn.load(std::memory_order_acquire)!=read+1)return false;
@@ -184,6 +194,7 @@ class Processor {
     }
     void clearEvents(){
         activeGeneration=++generation;count=0;hostRecallPending=false;
+        inbox.discardBefore(activeGeneration);
         for(const auto& spec:parameters)controls[spec.id].pending.store(-1,std::memory_order_release);
     }
     void events(){
@@ -232,6 +243,7 @@ public:
         ++generation;
         if(writer.test_and_set(std::memory_order_acquire))return;
         activeGeneration=generation.load(std::memory_order_acquire);count=0;
+        inbox.discardBefore(activeGeneration);
         flush();model->reset();publish();
         lastRender.store(0);writer.clear(std::memory_order_release);
     }
@@ -320,7 +332,7 @@ public:
             return false;
         }
         const auto epoch=generation.load(std::memory_order_acquire);
-        if(epoch!=activeGeneration){activeGeneration=epoch;count=0;model->reset();}
+        if(epoch!=activeGeneration){activeGeneration=epoch;count=0;inbox.discardBefore(epoch);model->reset();}
         flush();accept();events();
         // Only a successful incoming program change should invalidate host
         // controls. The editor may be closed or hidden by the clip launch.
