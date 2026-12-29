@@ -1,4 +1,6 @@
-# Chromi 1.7.1 构建说明
+# Chromi 1.7.2 构建说明
+
+本包仅更新 AU。独立版保留 1.7.1（构建 506）。AU 1.7.2 修复宿主重置后第一条 MIDI CC 可能丢失的问题，保留原有音频算法、AU 标识和预设格式。
 
 适用于搭载 Apple 芯片的 Mac，最低系统版本为 macOS 13。安装支持 C++20 的 Xcode 命令行工具后，可离线构建。以下命令都从本文件所在的 `Source` 目录执行。
 
@@ -21,7 +23,7 @@ zsh AU/build.sh "$PWD/Chromi-new.component"
 ## 目录结构
 
 - `App/Standalone/` 包含独立版入口、面板、设备管理、图标和音频处理代码。`App/AU/` 包含独立版读写全局预设所需的三个头文件。
-- `AU/` 和顶层的 `Standalone/` 保留了 AU 1.7.1 原有的目录结构。AU 依赖顶层的 `Standalone/` 内的处理代码和界面定义。
+- `AU/` 和顶层的 `Standalone/` 保留了 AU 原有的目录结构。AU 依赖顶层的 `Standalone/` 内的处理代码和界面定义。
 - 两套构建使用各自的 `rack.hpp` 和 `Face.inc`。请保留它们的相对位置。两端运行时共用当前用户的 `~/Library/Application Support/Chicken Chukka/Chromi/Programs.ccbk`。
 
 ## 可选验证
